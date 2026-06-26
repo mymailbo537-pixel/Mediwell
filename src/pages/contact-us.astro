@@ -1,0 +1,122 @@
+---
+import Layout from "../layouts/Layout.astro";
+import PageHero from "../components/PageHero.astro";
+import { site, locations } from "../data/site.js";
+---
+<Layout title="Contact Us" description="Contact Mediwell Preventive Clinic in Ennakkad, Chengannur. Call, email or send us a message — we're here to help every step of the way.">
+  <PageHero
+    eyebrow="Contact Us"
+    title="We're Here to Help, Every Step of the Way"
+    text="Have questions? Reach out to Mediwell Preventive Clinic, Ennakkad, Chengannur — by phone, email, or the form below."
+    crumb="Contact Us"
+  />
+
+  <section class="section">
+    <div class="container contact-grid">
+      <!-- Form -->
+      <div class="card form-card">
+        <h2>Send Us a Message</h2>
+        <p>Fill in your details and our team will get back to you shortly.</p>
+        <form id="contact-form" novalidate>
+          <label>Full Name *<input type="text" name="name" required /></label>
+          <label>Email *<input type="email" name="email" required /></label>
+          <label>Phone *<input type="tel" name="phone" required /></label>
+          <label>Message<textarea name="message" rows="4"></textarea></label>
+          <button type="submit" class="btn btn--primary">Submit</button>
+          <p class="form-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+
+      <!-- Details -->
+      <div class="contact-details">
+        <div class="card">
+          <h3>Contact Details</h3>
+          <ul class="contact-list">
+            <li><strong>Address</strong><br />{site.address}</li>
+            <li><strong>Phone</strong><br />{site.phones.join(", ")}</li>
+            <li><strong>Email</strong><br /><a href={`mailto:${site.email}`}>{site.email}</a></li>
+          </ul>
+          <div class="socials">
+            {site.socials.map((s) => <a href={s.href} target="_blank" rel="noopener" aria-label={s.label}>{s.label[0]}</a>)}
+          </div>
+        </div>
+        <div class="map-frame media-frame">
+          <img src="/contact/map.svg" alt="Clinic location map" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--soft">
+    <div class="container section-head section-head--center">
+      <span class="eyebrow">Our Locations</span>
+      <h2>Visit Us</h2>
+    </div>
+    <div class="container grid grid-3">
+      {locations.map((loc) => (
+        <div class="card">
+          <h3>{loc.name}</h3>
+          <p>{loc.address}</p>
+          <p class="muted-line">{loc.hours}</p>
+          <a href={loc.map} target="_blank" rel="noopener" class="btn btn--ghost">View on Map</a>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <script>
+    const form = document.getElementById("contact-form") as HTMLFormElement | null;
+    const status = form?.querySelector(".form-status") as HTMLElement | null;
+    form?.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const btn = form.querySelector("button[type=submit]") as HTMLButtonElement;
+      const data = Object.fromEntries(new FormData(form).entries());
+      if (!data.name || !data.email || !data.phone) {
+        if (status) { status.textContent = "Please fill in name, email and phone."; status.className = "form-status err"; }
+        return;
+      }
+      btn.disabled = true; btn.textContent = "Sending…";
+      try {
+        const res = await fetch("/api/contact", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(data),
+        });
+        const out = await res.json();
+        if (out.ok) {
+          form.reset();
+          if (status) { status.textContent = "Thank you! We'll be in touch soon."; status.className = "form-status ok"; }
+        } else {
+          if (status) { status.textContent = out.error || "Something went wrong."; status.className = "form-status err"; }
+        }
+      } catch {
+        if (status) { status.textContent = "Network error. Please try again."; status.className = "form-status err"; }
+      } finally {
+        btn.disabled = false; btn.textContent = "Submit";
+      }
+    });
+  </script>
+</Layout>
+
+<style>
+  .contact-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 32px; align-items: start; }
+  .form-card form { display: grid; gap: 16px; margin-top: 18px; }
+  .form-card label { display: grid; gap: 6px; font-family: var(--font-head); font-weight: 500; font-size: 0.9rem; color: var(--ink); }
+  .form-card input, .form-card textarea {
+    font-family: var(--font-body); font-size: 1rem;
+    padding: 12px 14px; border: 1px solid var(--glass-border); border-radius: 12px; background: rgba(255,255,255,0.55);
+  }
+  .form-card input:focus, .form-card textarea:focus { outline: 2px solid var(--green); background: #fff; }
+  .contact-details { display: grid; gap: 24px; }
+  .contact-list { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 16px; }
+  .contact-list strong { color: var(--green-dark); font-family: var(--font-head); }
+  .socials { display: flex; gap: 10px; margin-top: 20px; }
+  .socials a { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: var(--green-soft); color: var(--green-dark); font-weight: 700; }
+  .socials a:hover { background: var(--green); color: #fff; }
+  .map-frame img { width: 100%; height: 280px; object-fit: cover; }
+  .muted-line { color: var(--muted); font-size: 0.92rem; }
+  .form-status { margin: 4px 0 0; font-size: 0.92rem; font-weight: 500; min-height: 1.2em; }
+  .form-status.ok { color: var(--green); }
+  .form-status.err { color: #d4574f; }
+  @media (max-width: 860px) { .contact-grid { grid-template-columns: 1fr; } }
+</style>

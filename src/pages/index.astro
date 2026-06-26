@@ -1,11 +1,375 @@
 ---
-import Welcome from '../components/Welcome.astro';
-import Layout from '../layouts/Layout.astro';
+import Layout from "../layouts/Layout.astro";
+import CTASection from "../components/CTASection.astro";
+import { locations } from "../data/site.js";
 
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+const awards = [
+  "Best Preventive Health Clinic of the Year 2025",
+  "Recognised nationally & regionally for preventive healthcare",
+  "Centre of Excellence in Preventive Health & Lifestyle Medicine",
+];
+
+const sakhaPillars = [
+  ["Yoga & Movement", "Asanas, pranayama and mobility for everyday strength."],
+  ["Stress Management", "Mindfulness, relaxation and emotional balance."],
+  ["Sleep Hygiene", "Better sleep for a better you."],
+  ["Balanced Nutrition", "Simple, sustainable, practical diet guidance."],
+  ["Hormonal Balance", "Targeted support, especially for PCOD / PCOS."],
+  ["Lifestyle Disease Management", "Knowledge, prevention and reversal."],
+];
+
+const preventive = [
+  ["Routine Health Screenings", "Regular checks that catch issues early — when they're easiest to treat.", "🩺"],
+  ["Vaccination Programs", "Age-appropriate immunisation for children and adults.", "💉"],
+  ["Lifestyle Guidance", "Practical coaching on food, movement, sleep and stress.", "🌿"],
+  ["Community Health Education", "Workshops and talks that empower the whole neighbourhood.", "🤝"],
+];
+
+const programs = [
+  ["Shape Up Program", "A structured path to a healthier weight and a stronger you."],
+  ["Gut Health Program", "Relief from acidity, gastritis, IBS, constipation and ulcers."],
+  ["Special Diet Plans", "Vegan, gluten-free, lactose-intolerant and other tailored diets."],
+  ["Kids Nutrition", "Personalised nutrition planning for growing children."],
+  ["Metabolic Disorder Program", "Managing diabetes, hypertension and cholesterol."],
+  ["Hormonal Imbalance Program", "Support for PCOD, thyroid and other imbalances."],
+  ["Pregnancy & Lactation Nutrition", "Nourishing plans for mothers and babies."],
+];
+
+const highlights = [
+  {
+    title: "Diabetes & Lifestyle Clinic",
+    img: "/home/diabetes-clinic.svg",
+    points: ["Complete diabetic evaluation", "Insulin initiation & monitoring", "Weight management clinics", "Stress & sleep counseling"],
+    href: "/diabetes-management-in-ennakkad",
+  },
+  {
+    title: "Family Medicine OPD",
+    img: "/home/family-medicine.svg",
+    points: ["Acute illness management", "Chronic disease care", "Preventive screenings", "Vaccination & mental health support"],
+    href: "/family-medicine-in-ennakkad",
+  },
+  {
+    title: "Tobacco Cessation Clinic",
+    img: "/home/tobacco-cessation.svg",
+    points: ["Structured quit programs", "Nicotine replacement therapy", "Psychological counseling", "Relapse prevention"],
+    href: "/services#tobacco",
+  },
+];
+
+const team = [
+  ["Dr. Arun Das H", "Chief Physician & Director"],
+  ["Dr. Kiran N K", "Orthopedician"],
+  ["Dr. Usha S", "Consultant Gynaecologist"],
+  ["Dr. Sreerag Ashok", "Psychiatrist"],
+  ["Dr. Raja B", "Physiotherapist"],
+  ["Dr. Anjaly M", "Consultant Pulmonologist"],
+  ["Dr. Phinu Elsa", "General Practitioner"],
+];
 ---
+<Layout title="Preventive Clinic in Chengannur, Alappuzha">
+  <!-- HERO (bento) -->
+  <section class="hero">
+    <span class="orb orb--blue float-a" style="width:320px;height:320px;top:-40px;left:-60px;"></span>
+    <span class="orb orb--lime float-b" style="width:240px;height:240px;bottom:-60px;right:6%;"></span>
+    <div class="container">
+      <div class="hero-bento">
+        <div class="glass hero-main">
+          <span class="eyebrow">Healing Together, Thriving Always</span>
+          <h1>Preventive Clinic in <span class="grad-text">Chengannur, Alappuzha</span></h1>
+          <p class="lead">Compassionate, proactive healthcare that keeps you ahead of illness — and thriving for life.</p>
+          <div class="hero-actions">
+            <a href="/book-now" class="btn btn--primary">Consult Us</a>
+            <a href="/services" class="btn btn--ghost">Explore Services</a>
+          </div>
+        </div>
 
-<Layout>
-	<Welcome />
+        <div class="hero-media media-frame">
+          <video poster="/home/hero-video-poster.svg" controls preload="none" playsinline>
+            <source src="/home/intro-video.mp4" type="video/mp4" />
+            Your browser does not support the video tag.
+          </video>
+        </div>
+
+        <div class="glass hero-stat">
+          <strong data-count="5+">5+</strong><span>Years of trusted care</span>
+        </div>
+        <div class="glass hero-stat">
+          <strong data-count="8+">8+</strong><span>Specialties covered</span>
+        </div>
+        <div class="glass hero-award">
+          <span class="award-badge">★</span>
+          <div>
+            <strong>Best Preventive Clinic 2025</strong>
+            <span>Recognised nationally &amp; regionally</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- AWARDS -->
+  <section class="section section--soft">
+    <div class="container">
+      <div class="grid grid-3">
+        {awards.map((a) => (
+          <div class="card award-card">
+            <span class="award-badge">★</span>
+            <p>{a}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- SWASTHYA SAKHA -->
+  <section class="section">
+    <div class="container split">
+      <div class="split__media media-frame">
+        <img src="/home/swasthya-sakha.svg" alt="Swasthya Sakha program" />
+      </div>
+      <div class="split__copy">
+        <span class="eyebrow">Swasthya Sakha</span>
+        <h2>Your Journey to Balance — Inside Out</h2>
+        <p>An elite online yoga & lifestyle program designed for women to heal, balance and improve overall well-being — especially those addressing PCOD/PCOS, weight issues and lifestyle diseases.</p>
+        <ul class="checklist">
+          <li>Hormonal balance & PCOD symptom relief</li>
+          <li>Better energy, mood and sleep</li>
+          <li>Sustainable weight management</li>
+          <li>Long-term lifestyle transformation</li>
+        </ul>
+        <a href="/contact-us" class="btn btn--primary mt-24">Reserve Your Spot</a>
+      </div>
+    </div>
+
+    <div class="container">
+      <div class="grid grid-3 sakha-pillars">
+        {sakhaPillars.map(([t, d]) => (
+          <div class="card">
+            <h3>{t}</h3>
+            <p>{d}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- WHAT'S HOLDING YOU BACK -->
+  <section class="section section--cream">
+    <div class="container section-head section-head--center">
+      <span class="eyebrow">Breaking Barriers</span>
+      <h2>What's Holding You Back from Better Living?</h2>
+      <p class="lead">Getting the care you need shouldn't be stressful — yet for many it is. Long waits, crowded lobbies, rushed appointments and the hassle of commuting make healthcare harder than it should be, especially for the elderly and those with limited mobility. We're here to change that.</p>
+    </div>
+    <div class="container">
+      <div class="pill-row" style="justify-content:center;">
+        {["Chronic stress", "Diabetes", "Memory loss", "Sleeplessness", "Light-headedness", "Restless legs"].map((p) => (
+          <span class="pill">{p}</span>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- HEALTHIER TOMORROW -->
+  <section class="section">
+    <div class="container split split--reverse">
+      <div class="split__media media-frame">
+        <img src="/home/healthier-tomorrow.svg" alt="Building a healthier tomorrow" />
+      </div>
+      <div class="split__copy">
+        <span class="eyebrow">About Mediwell</span>
+        <h2>We Are Building a Healthier Tomorrow</h2>
+        <p>Welcome to Mediwell Clinic, your trusted partner in preventive care in Chengannur, Alappuzha. Since 2020 we've been dedicated to empowering individuals and families with the tools, knowledge and care needed to prevent illness and thrive.</p>
+        <p>We believe health begins with prevention. As a cornerstone of wellness in our community, we offer expert guidance, compassionate support and a proactive approach that builds a foundation for lifelong well-being.</p>
+        <a href="/about-us" class="btn btn--primary mt-24">Schedule Your Appointment</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- LOCATIONS -->
+  <section class="section section--soft">
+    <div class="container section-head section-head--center">
+      <span class="eyebrow">Find Us</span>
+      <h2>Where to Meet Us</h2>
+    </div>
+    <div class="container grid grid-3">
+      {locations.map((loc) => (
+        <div class="card">
+          <h3>{loc.name}</h3>
+          <p>{loc.address}</p>
+          <p class="muted-line">{loc.hours}</p>
+          <a href={loc.map} target="_blank" rel="noopener" class="btn btn--ghost">View on Map</a>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- PREVENTIVE HEALTHCARE -->
+  <section class="section">
+    <div class="container section-head section-head--center">
+      <span class="eyebrow">Preventive Healthcare</span>
+      <h2>Stay Ahead of Illness, Thrive for Life</h2>
+      <p class="lead">Our preventive approach blends modern medicine with personalised guidance — routine screenings, vaccinations and tailored wellness programs that build a strong foundation for long-term well-being.</p>
+    </div>
+    <div class="container grid grid-4">
+      {preventive.map(([title, desc, icon]) => (
+        <div class="feature-open">
+          <div class="f-icon">{icon}</div>
+          <h3>{title}</h3>
+          <p>{desc}</p>
+        </div>
+      ))}
+    </div>
+    <div class="container text-center mt-32">
+      <a href="/book-now" class="btn btn--primary">Schedule Your Appointment</a>
+    </div>
+  </section>
+
+  <!-- PERSONALIZED PROGRAMS -->
+  <section class="section section--cream">
+    <div class="container section-head section-head--center">
+      <span class="eyebrow">Personalised Plans</span>
+      <h2>Unlock Your Health Potential</h2>
+      <p class="lead">Your best life starts with the right steps. Our carefully crafted programs are tailored to your unique needs — helping you prevent illness and thrive naturally.</p>
+    </div>
+    <div class="container grid grid-3">
+      {programs.map(([t, d], i) => (
+        <div class="num-item">
+          <span class="num-item__n">{String(i + 1).padStart(2, "0")}</span>
+          <h3>{t}</h3>
+          <p>{d}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- SERVICE HIGHLIGHTS -->
+  <section class="section">
+    <div class="container section-head section-head--center">
+      <span class="eyebrow">Our Clinics</span>
+      <h2>Comprehensive Care, One Trusted Home</h2>
+    </div>
+    <div class="container grid grid-3">
+      {highlights.map((h) => (
+        <div class="card">
+          <div class="card__media"><img src={h.img} alt={h.title} /></div>
+          <h3>{h.title}</h3>
+          <ul class="checklist" style="margin-bottom:18px;">
+            {h.points.map((p) => <li>{p}</li>)}
+          </ul>
+          <a href={h.href} class="btn btn--ghost">Know More</a>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- MEET DR ARUN -->
+  <section class="section section--soft">
+    <div class="container split">
+      <div class="split__media media-frame">
+        <img src="/home/dr-arun.svg" alt="Dr. Arun Das H" />
+      </div>
+      <div class="split__copy">
+        <span class="eyebrow">Meet Our Expertise</span>
+        <h2>Dr. Arun Das H, MD</h2>
+        <p class="muted-line">Chief Physician & Director, Mediwell Clinic</p>
+        <p>A physician, public-health expert and wellness innovator, Dr. Arun holds an MBBS from Amrita Institute of Medical Sciences, Kochi and an MD in Preventive/Community Medicine from KMC, Manipal. His certifications across palliative care, nutrition, diabetology and fitness reflect a deeply integrative approach to preventive medicine.</p>
+        <p>He has served in critical care during the Kerala floods, led community health camps, and today advises health-tech and telemedicine platforms — driving innovation in healthcare accessibility.</p>
+        <a href="/about-dr-arun" class="btn btn--primary mt-24">Learn More</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- TEAM -->
+  <section class="section">
+    <div class="container section-head section-head--center">
+      <span class="eyebrow">Our Team</span>
+      <h2>The People Behind Your Care</h2>
+    </div>
+    <div class="container grid grid-4 team-grid">
+      {team.map(([name, role], i) => (
+        <div class="team-card">
+          <div class="team-card__media"><img src={`/home/team-${(i % 7) + 1}.svg`} alt={name} /></div>
+          <h3>{name}</h3>
+          <p class="muted-line">{role}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- PHARMACY & LAB -->
+  <section class="section section--soft">
+    <div class="container grid grid-2 facility-grid">
+      <div class="card facility">
+        <div class="card__media"><img src="/home/pharmacy.svg" alt="Mediwell Pharmacy" /></div>
+        <h3>Mediwell Pharmacy</h3>
+        <p>Where health meets convenience — open to all. Anytime prescription refills, up to 40% off essentials, a wellness corner of millets, nuts and our Ecobites muesli, plus fast home delivery.</p>
+        <p class="muted-line">Mon–Sat 9 AM–9 PM · Sun 9 AM–5 PM</p>
+      </div>
+      <div class="card facility">
+        <div class="card__media"><img src="/home/lab.svg" alt="Mediwell Lab" /></div>
+        <h3>Mediwell Lab</h3>
+        <p>Precision diagnostics for the whole community — quick wellness scans, heart & lipid checks, thyroid, diabetes and full-body health passes, with home sample collection available.</p>
+        <p class="muted-line">Mon–Sat 6:30 AM–8 PM · Sun 6:30 AM–4 PM</p>
+      </div>
+    </div>
+  </section>
+
+  <CTASection />
 </Layout>
+
+<style>
+  .hero { padding: clamp(40px, 6vw, 80px) 0; }
+  .glass {
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-lg);
+    backdrop-filter: blur(var(--glass-blur)) saturate(1.4);
+    -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(1.4);
+    box-shadow: var(--glass-shadow-sm);
+  }
+
+  /* Bento grid: big copy + tall video + stat chips + award */
+  .hero-bento {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    grid-auto-rows: minmax(96px, auto);
+    gap: 20px;
+  }
+  .hero-main { grid-column: span 7; grid-row: span 3; padding: clamp(28px, 4vw, 48px); display: flex; flex-direction: column; justify-content: center; }
+  .hero-media { grid-column: span 5; grid-row: span 4; padding: 10px; }
+  .hero-media video { width: 100%; height: 100%; min-height: 280px; object-fit: cover; background: #cfe7df; display: block; border-radius: calc(var(--radius-xl) - 12px); }
+  .hero-stat { grid-column: span 3; padding: 22px 24px; display: flex; flex-direction: column; justify-content: center; }
+  .hero-stat strong { font-family: var(--font-head); font-size: 2.1rem; color: var(--green-dark); line-height: 1; }
+  .hero-stat span { color: var(--muted); font-size: 0.9rem; margin-top: 4px; }
+  .hero-award { grid-column: span 7; padding: 20px 24px; display: flex; align-items: center; gap: 16px; }
+  .hero-award strong { display: block; font-family: var(--font-head); color: var(--ink); }
+  .hero-award span { color: var(--muted); font-size: 0.88rem; }
+  .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 26px; }
+
+  .award-card { display: flex; gap: 14px; align-items: flex-start; }
+  .award-card p { margin: 0; font-weight: 500; color: var(--ink); }
+  .award-badge { flex: none; width: 44px; height: 44px; border-radius: 14px; background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #fff; display: grid; place-items: center; font-size: 1.2rem; }
+
+  .sakha-pillars { margin-top: 40px; }
+  .muted-line { color: var(--muted); font-size: 0.92rem; }
+
+  .program-card { border-left: 4px solid var(--green); }
+
+  .team-grid { grid-template-columns: repeat(4, 1fr); }
+  .team-card { text-align: center; padding: 14px; }
+  .team-card__media { border-radius: var(--radius); overflow: hidden; margin-bottom: 14px; }
+  .team-card__media img { width: 100%; height: 260px; object-fit: cover; }
+  .team-card h3 { font-size: 1.05rem; margin-bottom: 2px; }
+
+  .facility .card__media { margin: -28px -28px 22px; }
+  .facility .card__media img { height: 280px; }
+
+  @media (max-width: 980px) {
+    .hero-bento { grid-template-columns: repeat(2, 1fr); }
+    .hero-main { grid-column: 1 / -1; grid-row: auto; }
+    .hero-media { grid-column: 1 / -1; grid-row: auto; }
+    .hero-stat { grid-column: span 1; }
+    .hero-award { grid-column: 1 / -1; }
+  }
+  @media (max-width: 860px) { .team-grid { grid-template-columns: repeat(2, 1fr); } }
+</style>

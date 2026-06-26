@@ -1,0 +1,24 @@
+---
+const {
+  title = "Mediwell: Your Complete Partner in Prevention & Wellness",
+  text = "Ready to experience healthcare that truly cares? Book your appointment today and let's work together toward a healthier, happier you.",
+} = Astro.props;
+---
+<section class="section section--green cta-band">
+  <span class="orb orb--lime float-a" style="width:240px;height:240px;top:-60px;right:10%;"></span>
+  <span class="orb orb--blue float-b" style="width:200px;height:200px;bottom:-70px;left:6%;"></span>
+  <div class="container text-center">
+    <span class="eyebrow">Get Started</span>
+    <h2>{title}</h2>
+    <p class="lead" style="max-width:60ch;margin-inline:auto;color:#d6efe7;">{text}</p>
+    <div class="cta-actions">
+      <a href="/book-now" class="btn btn--accent">Book an Appointment</a>
+      <a href="/contact-us" class="btn btn--light">Contact Us</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .cta-band { background: linear-gradient(125deg, var(--blue-deep), var(--blue) 55%, var(--green)); }
+  .cta-actions { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; margin-top: 26px; }
+</style>

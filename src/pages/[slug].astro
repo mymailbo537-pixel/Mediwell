@@ -1,0 +1,144 @@
+---
+import Layout from "../layouts/Layout.astro";
+import PageHero from "../components/PageHero.astro";
+import CTASection from "../components/CTASection.astro";
+import { services } from "../data/services.js";
+import { posts } from "../data/blog.js";
+
+export function getStaticPaths() {
+  const servicePaths = services.map((s) => ({
+    params: { slug: s.slug },
+    props: { type: "service", data: s },
+  }));
+  const blogPaths = posts.map((p) => ({
+    params: { slug: p.slug },
+    props: { type: "blog", data: p },
+  }));
+  return [...servicePaths, ...blogPaths];
+}
+
+const { type, data } = Astro.props;
+const related = type === "blog" ? posts.filter((p) => p.slug !== data.slug).slice(0, 3) : [];
+---
+{type === "service" && (
+  <Layout title={data.name} description={data.summary}>
+    <section class="svc-hero">
+      <div class="container svc-hero-grid">
+        <div>
+          <p class="breadcrumb"><a href="/">Home</a> / <a href="/services">Services</a> / {data.name}</p>
+          <span class="eyebrow">{data.tagline}</span>
+          <h1>{data.name}</h1>
+          <p class="lead">{data.summary}</p>
+          <a href="/book-now" class="btn btn--accent mt-24">Book Now</a>
+        </div>
+        <div class="svc-hero-media media-frame">
+          <img src={`/services/${data.slug}/hero.svg`} alt={data.name} />
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container split">
+        <div class="split__copy">
+          <span class="eyebrow">Overview</span>
+          <h2>{data.tagline}</h2>
+          <p>{data.intro}</p>
+          <ul class="checklist mt-24">
+            {data.bullets.map((b) => <li>{b}</li>)}
+          </ul>
+          <a href="/book-now" class="btn btn--primary mt-24">Book an Appointment</a>
+        </div>
+        <div class="split__media media-frame">
+          <img src={`/services/${data.slug}/feature.svg`} alt={data.name} />
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--soft">
+      <div class="container section-head section-head--center">
+        <span class="eyebrow">What We Offer</span>
+        <h2>Inside the {data.name}</h2>
+      </div>
+      <div class="container grid grid-3">
+        {data.features.map(([t, d]) => (
+          <div class="card">
+            <h3>{t}</h3>
+            <p>{d}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <CTASection />
+  </Layout>
+)}
+
+{type === "blog" && (
+  <Layout title={data.title} description={data.excerpt}>
+    <PageHero eyebrow={data.category} title={data.title} text={data.excerpt} crumb={<a href="/blog">Blogs</a>} />
+
+    <article class="section">
+      <div class="container article-wrap">
+        <div class="article-cover media-frame">
+          <img src={`/blog/${data.slug}/cover.svg`} alt={data.title} />
+        </div>
+        <p class="article-meta">{data.category} · {data.read}</p>
+        <div class="article-body">
+          {data.body.map((block) => (
+            <>
+              {block.h2 && <h2>{block.h2}</h2>}
+              {block.p && <p>{block.p}</p>}
+              {block.list && <ul class="checklist">{block.list.map((li) => <li>{li}</li>)}</ul>}
+            </>
+          ))}
+        </div>
+        <a href="/blog" class="btn btn--ghost mt-32">← Back to all articles</a>
+      </div>
+    </article>
+
+    <section class="section section--soft">
+      <div class="container section-head section-head--center">
+        <span class="eyebrow">Keep Reading</span>
+        <h2>Related Articles</h2>
+      </div>
+      <div class="container grid grid-3">
+        {related.map((p) => (
+          <a href={`/${p.slug}`} class="card service-card">
+            <div class="card__media"><img src={`/blog/${p.slug}/cover.svg`} alt={p.title} /></div>
+            <p class="muted-line">{p.category}</p>
+            <h3>{p.title}</h3>
+            <span class="link-arrow">Read more →</span>
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <CTASection title="Have a Health Question?" text="Our team is here to help. Book a consultation and take the next step toward prevention." />
+  </Layout>
+)}
+
+<style>
+  .svc-hero { background: linear-gradient(120deg, var(--green-dark), var(--green)); color: #eafaf4; padding: clamp(60px, 9vw, 110px) 0 clamp(50px, 7vw, 80px); }
+  .svc-hero-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: clamp(30px, 5vw, 56px); align-items: center; }
+  .svc-hero h1 { color: #fff; }
+  .svc-hero .eyebrow { color: #fff; background: rgba(255,255,255,0.16); }
+  .svc-hero .lead { color: #d6efe7; }
+  .svc-hero .breadcrumb { color: #b9ddd2; margin-bottom: 14px; }
+  .svc-hero .breadcrumb a { color: #d6efe7; }
+  .svc-hero-media img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+
+  .article-wrap { max-width: 800px; margin-inline: auto; }
+  .article-cover { margin-bottom: 26px; }
+  .article-cover img { width: 100%; aspect-ratio: 16 / 8; object-fit: cover; }
+  .article-meta { color: var(--green); font-family: var(--font-head); font-weight: 600; font-size: 0.9rem; }
+  .article-body h2 { margin-top: 1.6em; }
+  .article-body .checklist { margin: 1em 0 1.4em; }
+
+  .service-card { display: block; color: inherit; transition: transform 0.18s ease, box-shadow 0.2s ease; }
+  .service-card:hover { transform: translateY(-4px); box-shadow: var(--glass-shadow); }
+  .service-card h3 { color: var(--ink); }
+  .muted-line { color: var(--muted); font-size: 0.9rem; margin-bottom: 6px; }
+  .link-arrow { font-family: var(--font-head); font-weight: 600; color: var(--green); }
+
+  @media (max-width: 860px) { .svc-hero-grid { grid-template-columns: 1fr; } }
+</style>

@@ -1,0 +1,73 @@
+---
+import Layout from "../layouts/Layout.astro";
+import PageHero from "../components/PageHero.astro";
+import CTASection from "../components/CTASection.astro";
+
+const products = [
+  { name: "Ecobites Millet Muesli – Nuts & Berries", price: "₹170.00", img: "/products/muesli-berries.svg" },
+  { name: "Ecobites Millet Muesli – No Added Sugar", price: "₹170.00", img: "/products/muesli-nosugar.svg" },
+  { name: "Ecobites Rolled Oats", price: "₹140.00", img: "/products/rolled-oats.svg" },
+  { name: "Ecobites Chia Seeds", price: "₹170.00", img: "/products/chia-seeds.svg" },
+];
+
+const benefits = [
+  "Backed by doctors & dieticians",
+  "100% natural, safe & wholesome",
+  "No refined sugar, no preservatives",
+  "Perfect for diabetics, fitness seekers & families",
+  "Delivered fresh to your doorstep",
+];
+---
+<Layout title="Ecobites Healthy Foods" description="Ecobites — doctor-designed nutrition for everyday wellness. Millet muesli, rolled oats and chia seeds, backed by doctors and dieticians.">
+  <PageHero
+    eyebrow="Ecobites"
+    title="Eat Right. Live Healthy."
+    text="Doctor-designed nutrition for everyday wellness — millet muesli, rolled oats and chia seeds, backed by doctors and dieticians."
+    crumb="Product"
+  >
+    <div class="hero-actions">
+      <a href="/contact-us" class="btn btn--accent">Shop Now</a>
+      <a href="/contact-us" class="btn btn--light">Get a Call Back</a>
+    </div>
+  </PageHero>
+
+  <section class="section">
+    <div class="container grid grid-4">
+      {products.map((p) => (
+        <div class="card product-card">
+          <div class="card__media"><img src={p.img} alt={p.name} /></div>
+          <h3>{p.name}</h3>
+          <p class="price">{p.price}</p>
+          <a href="/contact-us" class="btn btn--primary">Shop Now</a>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="section section--soft">
+    <div class="container split">
+      <div class="split__media media-frame">
+        <img src="/products/hero.svg" alt="Ecobites range" />
+      </div>
+      <div class="split__copy">
+        <span class="eyebrow">Why Ecobites</span>
+        <h2>Wholesome Fuel, Backed by Doctors</h2>
+        <ul class="checklist mt-24">
+          {benefits.map((b) => <li>{b}</li>)}
+        </ul>
+        <a href="/contact-us" class="btn btn--primary mt-24">Order Today</a>
+      </div>
+    </div>
+  </section>
+
+  <CTASection title="Stock Up on Feel-Good Nutrition" text="Bring Ecobites home — convenient, wholesome and delivered fresh. Get a call back to place your order." />
+</Layout>
+
+<style>
+  .product-card { text-align: center; }
+  .product-card .card__media { margin: -28px -28px 18px; }
+  .product-card .card__media img { height: 240px; object-fit: cover; }
+  .product-card h3 { font-size: 1.02rem; min-height: 2.6em; }
+  .price { font-family: var(--font-head); font-weight: 700; color: var(--green); font-size: 1.2rem; margin-bottom: 16px; }
+  .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 24px; }
+</style>

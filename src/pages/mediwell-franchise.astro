@@ -1,0 +1,120 @@
+---
+import Layout from "../layouts/Layout.astro";
+import PageHero from "../components/PageHero.astro";
+import CTASection from "../components/CTASection.astro";
+
+const why = [
+  ["Unique Outpatient Model", "Consultation, diagnostics, daycare and pharmacy services under one proven roof."],
+  ["Community Support", "The backing of an experienced clinical and operational team."],
+  ["Ownership Empowerment", "Run your own independent clinic with a trusted brand behind you."],
+  ["Cutting-edge Technology", "Mobile applications and digital tools that modernise primary care."],
+];
+
+const weProvide = [
+  "Architectural design & planning",
+  "Recruitment & training",
+  "Equipment procurement assistance",
+  "Standard Operating Procedures (SOPs)",
+  "Ongoing quality audits",
+];
+
+const youProvide = [
+  "Funding and investment",
+  "Permits & certifications",
+  "Medical & paramedical staffing",
+  "Local marketing & promotion",
+  "Infrastructure compliance & insurance",
+];
+
+const infra = [
+  "Minimum 1000 sq ft area",
+  "Consultation room + observation room (3 beds)",
+  "Nursing/procedure room and pharmacy",
+  "Laboratory with clinic-management software",
+  "IMA-standard waste management",
+  "Basic medical & laboratory equipment",
+];
+---
+<Layout title="Franchise Model" description="Partner with Mediwell Clinic — a pioneer in primary care and community health in Kerala. Bring expert preventive healthcare to your neighbourhood.">
+  <PageHero
+    eyebrow="Franchise Model"
+    title="Mediwell Clinic Franchise"
+    text="A pioneer in primary care and community health in Kerala — built on a vision that every family, in every neighbourhood, deserves access to expert healthcare."
+    crumb="Franchise Model"
+  >
+    <a href="/contact-us" class="btn btn--accent mt-24">Get a Call Back</a>
+  </PageHero>
+
+  <section class="section">
+    <div class="container split">
+      <div class="split__media media-frame">
+        <img src="/franchise/facility.svg" alt="Mediwell clinic facility" />
+      </div>
+      <div class="split__copy">
+        <span class="eyebrow">The Opportunity</span>
+        <h2>Build a Healthier Community — and a Thriving Practice</h2>
+        <p>The Mediwell franchise puts a complete, proven primary-care model in your hands: an outpatient clinic combining consultation, diagnostics, daycare and pharmacy, backed by our systems, training and brand.</p>
+        <p>Whether you're a healthcare professional or an investor, we partner with you end to end — from design and setup to launch and ongoing quality.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--soft">
+    <div class="container section-head section-head--center">
+      <span class="eyebrow">Why Choose Us</span>
+      <h2>Why a Mediwell Franchise</h2>
+    </div>
+    <div class="container grid grid-4">
+      {why.map(([t, d]) => (
+        <div class="card"><h3>{t}</h3><p>{d}</p></div>
+      ))}
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container grid grid-2">
+      <div class="card">
+        <h3>What Mediwell Provides</h3>
+        <ul class="checklist mt-24">{weProvide.map((x) => <li>{x}</li>)}</ul>
+      </div>
+      <div class="card">
+        <h3>What You Provide</h3>
+        <ul class="checklist mt-24">{youProvide.map((x) => <li>{x}</li>)}</ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--cream">
+    <div class="container section-head section-head--center">
+      <span class="eyebrow">Requirements</span>
+      <h2>Infrastructure You'll Need</h2>
+    </div>
+    <div class="container grid grid-3">
+      {infra.map((x) => (
+        <div class="card infra-card"><p>{x}</p></div>
+      ))}
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container split split--reverse">
+      <div class="split__media media-frame">
+        <img src="/franchise/support.svg" alt="Services offered" />
+      </div>
+      <div class="split__copy">
+        <span class="eyebrow">Services at Each Clinic</span>
+        <h2>A Full-Spectrum Care Centre</h2>
+        <p>Comprehensive consultations across general medicine, obstetrics, paediatrics, ophthalmology, cardiology, orthopaedics, ENT, pulmonology, cosmetology, physiotherapy and palliative medicine.</p>
+        <p>Plus diagnostics — X-ray, laboratory and pathology — along with preventive health checkups and nutrition & wellness programs.</p>
+        <a href="/contact-us" class="btn btn--primary mt-24">Request Franchise Details</a>
+      </div>
+    </div>
+  </section>
+
+  <CTASection title="Ready to Bring Mediwell to Your Town?" text="Let's talk about opening a Mediwell franchise in your community. Request a call back and our team will guide you through every step." />
+</Layout>
+
+<style>
+  .infra-card { display: flex; align-items: center; min-height: 90px; }
+  .infra-card p { margin: 0; font-weight: 500; color: var(--ink); }
+</style>

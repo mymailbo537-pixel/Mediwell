@@ -1,0 +1,126 @@
+---
+import Layout from "../layouts/Layout.astro";
+import PageHero from "../components/PageHero.astro";
+import { site, locations } from "../data/site.js";
+import { services } from "../data/services.js";
+
+const modes = [
+  ["In-Person Visit", "Full clinical examination at Mediwell Clinic, Ennakkad — best for first visits and detailed assessments."],
+  ["Online Consultation", "Secure video call from home — ideal for follow-ups, prescription renewals and minor queries."],
+  ["Home Care Visit", "A qualified physician comes to you — for the elderly and those with limited mobility."],
+];
+---
+<Layout title="Book Now" description="Book your appointment at Mediwell Preventive Clinic — in-person, online or at-home. We're ready to welcome you with expert, compassionate care.">
+  <PageHero
+    eyebrow="Book Now"
+    title="Book Your Appointment"
+    text="Choose the consultation mode that suits you and we'll do the rest. We're ready to welcome you with open arms and expert care."
+    crumb="Book Now"
+  />
+
+  <section class="section">
+    <div class="container grid grid-3">
+      {modes.map(([t, d]) => (
+        <div class="card"><h3>{t}</h3><p>{d}</p></div>
+      ))}
+    </div>
+  </section>
+
+  <section class="section section--soft">
+    <div class="container book-grid">
+      <div class="card form-card">
+        <h2>Request an Appointment</h2>
+        <p>Share a few details and our front desk will confirm your slot.</p>
+        <form id="booking-form" novalidate>
+          <label>Full Name *<input type="text" name="name" required /></label>
+          <label>Phone *<input type="tel" name="phone" required /></label>
+          <label>Email<input type="email" name="email" /></label>
+          <label>Service
+            <select name="service">
+              <option value="">General Consultation</option>
+              {services.map((s) => <option value={s.slug}>{s.name}</option>)}
+            </select>
+          </label>
+          <label>Consultation Mode
+            <select name="mode">
+              <option>In-Person Visit</option>
+              <option>Online Consultation</option>
+              <option>Home Care Visit</option>
+            </select>
+          </label>
+          <label>Preferred Date<input type="date" name="date" /></label>
+          <label>Notes<textarea name="notes" rows="3"></textarea></label>
+          <button type="submit" class="btn btn--primary">Request Appointment</button>
+          <p class="form-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+
+      <aside class="book-aside">
+        <div class="card">
+          <h3>Call to Book</h3>
+          <ul class="contact-list">
+            {site.phones.map((p) => <li><a href={`tel:${p.replace(/\s/g, "")}`}>{p}</a></li>)}
+            <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Clinic Hours</h3>
+          <ul class="contact-list">
+            {locations.map((l) => <li><strong>{l.name}</strong><br />{l.hours}</li>)}
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <script>
+    const form = document.getElementById("booking-form") as HTMLFormElement | null;
+    const status = form?.querySelector(".form-status") as HTMLElement | null;
+    form?.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const btn = form.querySelector("button[type=submit]") as HTMLButtonElement;
+      const data = Object.fromEntries(new FormData(form).entries());
+      if (!data.name || !data.phone) {
+        if (status) { status.textContent = "Please fill in name and phone."; status.className = "form-status err"; }
+        return;
+      }
+      btn.disabled = true; btn.textContent = "Sending…";
+      try {
+        const res = await fetch("/api/booking", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(data),
+        });
+        const out = await res.json();
+        if (out.ok) {
+          form.reset();
+          if (status) { status.textContent = "Request received — we'll confirm your slot shortly."; status.className = "form-status ok"; }
+        } else {
+          if (status) { status.textContent = out.error || "Something went wrong."; status.className = "form-status err"; }
+        }
+      } catch {
+        if (status) { status.textContent = "Network error. Please try again."; status.className = "form-status err"; }
+      } finally {
+        btn.disabled = false; btn.textContent = "Request Appointment";
+      }
+    });
+  </script>
+</Layout>
+
+<style>
+  .book-grid { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 32px; align-items: start; }
+  .form-card form { display: grid; gap: 16px; margin-top: 18px; }
+  .form-card label { display: grid; gap: 6px; font-family: var(--font-head); font-weight: 500; font-size: 0.9rem; color: var(--ink); }
+  .form-card input, .form-card textarea, .form-card select {
+    font-family: var(--font-body); font-size: 1rem;
+    padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; background: #fff;
+  }
+  .form-card input:focus, .form-card textarea:focus, .form-card select:focus { outline: 2px solid var(--green); }
+  .book-aside { display: grid; gap: 24px; }
+  .contact-list { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 12px; }
+  .contact-list strong { color: var(--green-dark); font-family: var(--font-head); }
+  .form-status { margin: 4px 0 0; font-size: 0.92rem; font-weight: 500; min-height: 1.2em; }
+  .form-status.ok { color: var(--green); }
+  .form-status.err { color: #d4574f; }
+  @media (max-width: 860px) { .book-grid { grid-template-columns: 1fr; } }
+</style>

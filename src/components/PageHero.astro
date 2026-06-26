@@ -1,0 +1,16 @@
+---
+const { eyebrow, title, text, crumb } = Astro.props;
+---
+<section class="page-hero">
+  <span class="orb orb--lime float-a" style="width:280px;height:280px;top:-60px;right:8%;"></span>
+  <span class="orb orb--blue float-b" style="width:220px;height:220px;bottom:-70px;left:4%;"></span>
+  <div class="container">
+    {crumb && (
+      <p class="breadcrumb"><a href="/">Home</a> &nbsp;/&nbsp; {crumb}</p>
+    )}
+    {eyebrow && <span class="eyebrow">{eyebrow}</span>}
+    <h1>{title}</h1>
+    {text && <p>{text}</p>}
+    <slot />
+  </div>
+</section>

@@ -1,0 +1,64 @@
+---
+import Layout from "../layouts/Layout.astro";
+import PageHero from "../components/PageHero.astro";
+import CTASection from "../components/CTASection.astro";
+import { services } from "../data/services.js";
+
+// Additional specialty clinics shown on the overview (no dedicated page).
+const moreClinics = [
+  { id: "dementia", title: "Dementia & Old Age Clinic", text: "Compassionate care for our elders — early diagnosis and management of dementia and age-related health." },
+  { id: "sleep", title: "Sleep Disorders Clinic", text: "Diagnosis and treatment of insomnia, sleep apnea and restless leg syndrome." },
+  { id: "counseling", title: "Counseling Services", text: "Family, marital, motivational and interpersonal counseling in a safe space." },
+  { id: "child", title: "Child & Adolescent Care", text: "Support for behaviour, ADHD, anxiety and developmental needs of children and teens." },
+  { id: "palliative", title: "Palliative Care Services", text: "Comfort-focused care and support for patients and families facing serious illness." },
+  { id: "tobacco", title: "Tobacco Cessation Clinic", text: "Structured quit programs, nicotine replacement therapy and relapse prevention." },
+];
+---
+<Layout title="Our Services" description="Comprehensive preventive and family healthcare services at Mediwell Clinic — from family medicine and diabetes care to home care, online consultations and more.">
+  <PageHero
+    eyebrow="Our Services"
+    title="Comprehensive Care for Every Need"
+    text="From preventive care to specialised treatment, we support your health and well-being at every stage of life."
+    crumb="Services"
+  />
+
+  <section class="section">
+    <div class="container grid grid-3">
+      {services.map((s) => (
+        <a href={`/${s.slug}`} class="card service-card">
+          <div class="card__media"><img src={`/services/${s.slug}/feature.svg`} alt={s.name} /></div>
+          <h3>{s.name}</h3>
+          <p class="muted-line">{s.tagline}</p>
+          <p>{s.summary}</p>
+          <span class="link-arrow">Know More →</span>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <section class="section section--soft">
+    <div class="container section-head section-head--center">
+      <span class="eyebrow">More Specialty Clinics</span>
+      <h2>Care Across Every Specialty</h2>
+    </div>
+    <div class="container grid grid-3">
+      {moreClinics.map((c) => (
+        <div class="card" id={c.id}>
+          <h3>{c.title}</h3>
+          <p>{c.text}</p>
+          <a href="/book-now" class="btn btn--ghost">Book Now</a>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <CTASection />
+</Layout>
+
+<style>
+  .service-card { display: block; color: inherit; transition: transform 0.18s ease, box-shadow 0.2s ease; }
+  .service-card:hover { transform: translateY(-4px); box-shadow: var(--glass-shadow); }
+  .service-card h3 { color: var(--ink); margin-bottom: 2px; }
+  .muted-line { color: var(--muted); font-size: 0.9rem; margin-bottom: 10px; }
+  .link-arrow { font-family: var(--font-head); font-weight: 600; color: var(--green); }
+</style>

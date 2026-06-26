@@ -1,0 +1,153 @@
+---
+import Layout from "../layouts/Layout.astro";
+import CTASection from "../components/CTASection.astro";
+
+const qualifications = [
+  "MBBS – Amrita Institute, Kochi",
+  "MD Preventive Medicine – KMC Manipal",
+  "Fellowship in Diabetology",
+  "Certified Palliative Physician – IAPA",
+  "PG Diploma in Nutrition",
+];
+
+const expertise = [
+  "Family Medicine", "Preventive Care", "Diabetology", "Geriatric Medicine",
+  "Palliative Care", "Public Health", "Nutrition", "Fitness Consulting", "Telehealth",
+];
+
+const schedule = [
+  { name: "Mediwell Clinic (Primary)", place: "Ennakkad, Chengannur, Alappuzha", time: "Mon – Fri · 9:00 AM – 2:30 PM" },
+  { name: "Usha Hospital", place: "Angadical, Puthencavu, Chengannur", time: "Mon – Fri · 4:00 PM – 7:00 PM" },
+  { name: "Varma Hospital", place: "Ezhakkaranad, Kerala", time: "Saturday · 8:00 AM – 10:00 AM" },
+];
+---
+<Layout title="About Dr. Arun Das H" description="Dr. Arun Das H, MBBS, MD (Preventive Medicine) — Chief Physician & Director of Mediwell Preventive Clinic, Ennakkad, Chengannur.">
+  <!-- Profile hero -->
+  <section class="doc-hero">
+    <div class="container doc-grid">
+      <div class="doc-media media-frame">
+        <img src="/about-dr-arun/hero.svg" alt="Dr. Arun Das H" />
+      </div>
+      <div class="doc-copy">
+        <span class="eyebrow">Chief Physician & Director</span>
+        <h1>Dr. Arun Das H</h1>
+        <p class="doc-degree">MBBS, MD (Preventive Medicine)</p>
+        <p class="doc-tag">Mediwell Preventive Clinic & Family Medicine, Ennakkad, Chengannur</p>
+        <p class="doc-mal">“മലയാളിയുടെ കുടുംബ ഡോക്ടർ”</p>
+        <p>The visionary behind Mediwell Clinic, Dr. Arun blends medical excellence with a deep passion for preventive care — committed to making expert, compassionate healthcare accessible to every family.</p>
+        <div class="hero-actions">
+          <a href="/book-now" class="btn btn--accent">Book a Consultation</a>
+          <a href="https://instagram.com/mediwellcliniconline/" target="_blank" rel="noopener" class="btn btn--light">@thepreventivedoc</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Qualifications & expertise -->
+  <section class="section">
+    <div class="container grid grid-2">
+      <div>
+        <span class="eyebrow">Qualifications</span>
+        <h2>Education & Credentials</h2>
+        <ul class="checklist mt-24">
+          {qualifications.map((q) => <li>{q}</li>)}
+        </ul>
+      </div>
+      <div>
+        <span class="eyebrow">Areas of Expertise</span>
+        <h2>Where He Helps</h2>
+        <div class="pill-row mt-24">
+          {expertise.map((e) => <span class="pill">{e}</span>)}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Schedule -->
+  <section class="section section--soft">
+    <div class="container section-head section-head--center">
+      <span class="eyebrow">When & Where</span>
+      <h2>Find Dr. Arun</h2>
+      <p class="lead">Dr. Arun primarily consults at Mediwell Clinic, Ennakkad, and makes guest appearances at select hospitals across the region.</p>
+    </div>
+    <div class="container grid grid-3">
+      {schedule.map((s) => (
+        <div class="card">
+          <h3>{s.name}</h3>
+          <p>{s.place}</p>
+          <p class="hours-line">{s.time}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- Consultation modes -->
+  <section class="section">
+    <div class="container section-head section-head--center">
+      <span class="eyebrow">Consultation Options</span>
+      <h2>See Dr. Arun, Your Way</h2>
+      <p class="lead">Choose the consultation mode that works best for you — both online and in-person appointments are available at Mediwell Clinic.</p>
+    </div>
+    <div class="container grid grid-2">
+      <div class="card">
+        <h3>Online Consultation</h3>
+        <p>Consult from the comfort of home via secure video — ideal for follow-ups, prescription renewals and minor health queries.</p>
+        <ul class="checklist">
+          <li>Video call via phone or laptop</li>
+          <li>Digital prescription provided</li>
+          <li>Great for follow-ups & teleconsultation</li>
+          <li>Flexible appointment slots</li>
+        </ul>
+        <a href="/book-now" class="btn btn--ghost mt-24">Book Online Now</a>
+      </div>
+      <div class="card">
+        <h3>In-Person Consultation</h3>
+        <p>Visit Mediwell Clinic, Ennakkad for a comprehensive face-to-face consultation — recommended for first visits and detailed assessments.</p>
+        <ul class="checklist">
+          <li>Full clinical examination</li>
+          <li>On-site lab & diagnostic referrals</li>
+          <li>Walk-in or pre-booked appointment</li>
+          <li>Mon – Fri, 9:00 AM – 2:30 PM</li>
+        </ul>
+        <a href="/book-now" class="btn btn--ghost mt-24">Book Appointment</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Purpose -->
+  <section class="section section--green">
+    <div class="container split">
+      <div class="split__copy">
+        <span class="eyebrow">Driven by Purpose</span>
+        <h2>Our Purpose</h2>
+        <p class="quote">“Embrace the power of prevention, for it fortifies the foundation of public health.”</p>
+        <ul class="checklist mt-24">
+          <li>Recognised by Udupi District Health Authority – COVID-19 service</li>
+          <li>Relief work during the Kerala floods</li>
+          <li>Life Member, Academy of Family Physicians of India</li>
+        </ul>
+      </div>
+      <div class="split__media media-frame">
+        <img src="/about-dr-arun/recognition.svg" alt="Recognition" />
+      </div>
+    </div>
+  </section>
+
+  <CTASection title="Begin Your Preventive Health Journey with Dr. Arun" />
+</Layout>
+
+<style>
+  .doc-hero { background: linear-gradient(120deg, var(--green-dark), var(--green)); color: #eafaf4; padding: clamp(50px, 8vw, 90px) 0; }
+  .doc-grid { display: grid; grid-template-columns: 0.85fr 1.15fr; gap: clamp(30px, 5vw, 60px); align-items: center; }
+  .doc-media img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+  .doc-copy h1 { color: #fff; margin-bottom: 6px; }
+  .doc-copy .eyebrow { color: #fff; background: rgba(255,255,255,0.16); }
+  .doc-degree { font-family: var(--font-head); font-weight: 600; color: var(--accent); margin-bottom: 4px; }
+  .doc-tag { color: #d6efe7; }
+  .doc-mal { font-size: 1.15rem; color: #fff; margin: 10px 0; }
+  .doc-copy p { color: #d6efe7; }
+  .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 24px; }
+  .hours-line { color: var(--green); font-weight: 600; font-size: 0.92rem; }
+  .quote { font-size: 1.25rem; font-family: var(--font-head); color: #fff; line-height: 1.5; }
+  @media (max-width: 860px) { .doc-grid { grid-template-columns: 1fr; } }
+</style>

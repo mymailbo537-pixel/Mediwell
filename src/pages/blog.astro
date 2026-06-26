@@ -1,0 +1,38 @@
+---
+import Layout from "../layouts/Layout.astro";
+import PageHero from "../components/PageHero.astro";
+import CTASection from "../components/CTASection.astro";
+import { posts } from "../data/blog.js";
+---
+<Layout title="Health Blog" description="Insights on prevention, lifestyle medicine and wellness from the team at Mediwell Preventive Clinic.">
+  <PageHero
+    eyebrow="Blogs"
+    title="Insights for a Healthier Life"
+    text="Practical, doctor-written guidance on prevention, lifestyle medicine and staying well."
+    crumb="Blogs"
+  />
+
+  <section class="section">
+    <div class="container grid grid-3">
+      {posts.map((p) => (
+        <a href={`/${p.slug}`} class="card service-card">
+          <div class="card__media"><img src={`/blog/${p.slug}/cover.svg`} alt={p.title} /></div>
+          <p class="muted-line">{p.category} · {p.read}</p>
+          <h3>{p.title}</h3>
+          <p>{p.excerpt}</p>
+          <span class="link-arrow">Read more →</span>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <CTASection title="Have a Health Question?" text="Our team is here to help. Book a consultation and take the next step toward prevention." />
+</Layout>
+
+<style>
+  .service-card { display: block; color: inherit; transition: transform 0.18s ease, box-shadow 0.2s ease; }
+  .service-card:hover { transform: translateY(-4px); box-shadow: var(--glass-shadow); }
+  .service-card h3 { color: var(--ink); }
+  .muted-line { color: var(--muted); font-size: 0.88rem; margin-bottom: 6px; }
+  .link-arrow { font-family: var(--font-head); font-weight: 600; color: var(--green); }
+</style>

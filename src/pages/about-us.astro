@@ -1,0 +1,86 @@
+---
+import Layout from "../layouts/Layout.astro";
+import PageHero from "../components/PageHero.astro";
+import CTASection from "../components/CTASection.astro";
+
+const stats = [
+  ["2020", "Year founded"],
+  ["5+", "Years of trusted care"],
+  ["8+", "Specialties covered"],
+  ["2", "Locations served"],
+];
+---
+<Layout title="About Us" description="Founded in 2020, Mediwell Clinic is a trusted preventive and family healthcare partner in Chengannur and Alappuzha, Kerala.">
+  <PageHero
+    eyebrow="About Us"
+    title="A Trusted Partner in Preventive Care"
+    text="Born from a vision to transform how healthcare is delivered — high-quality, affordable and compassionate care under one roof."
+    crumb="About Us"
+  />
+
+  <section class="section">
+    <div class="container split">
+      <div class="split__media media-frame">
+        <img src="/about/clinic.svg" alt="Mediwell Clinic facility" />
+      </div>
+      <div class="split__copy">
+        <span class="eyebrow">Our Story</span>
+        <h2>Mediwell Clinic, Ennakkad</h2>
+        <p>Founded in 2020, Mediwell Clinic has quickly become a trusted diabetes and family clinic in Chengannur and Alappuzha, Kerala. We set out to create a space where individuals and families could access high-quality, affordable and compassionate medical care and preventive medicine — all under one roof.</p>
+        <p>Over the years we've grown into a cornerstone of wellness in our community: a place that offers not just treatment, but a true partner in your health journey.</p>
+        <a href="/book-now" class="btn btn--primary mt-24">Schedule a Consultation</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--green">
+    <div class="container">
+      <div class="stats">
+        {stats.map(([num, label]) => (
+          <div>
+            <div class="stat__num" data-count={num}>{num}</div>
+            <div class="stat__label">{label}</div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container grid grid-2">
+      <div class="card vm-card">
+        <div class="card__media"><img src="/about/vision.svg" alt="Our vision" /></div>
+        <h3>Our Vision</h3>
+        <p>To be the region's most reliable family healthcare partner — setting a benchmark for excellence in primary care through prevention, holistic well-being and community empowerment. We aim to create a ripple effect of wellness that extends well beyond our clinic walls, making proactive health a way of life for families in Chengannur, Mannar, Mavelikara and beyond.</p>
+      </div>
+      <div class="card vm-card">
+        <div class="card__media"><img src="/about/mission.svg" alt="Our mission" /></div>
+        <h3>Our Mission</h3>
+        <p>To empower individuals with the knowledge, tools and support to take charge of their health, while fostering a nurturing environment where families feel valued and cared for. Through early detection, lifestyle education and accessible care, we strive to make a lasting impact on the well-being of people across Kerala.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--soft">
+    <div class="container split split--reverse">
+      <div class="split__media media-frame">
+        <img src="/home/dr-arun.svg" alt="Dr. Arun Das H" />
+      </div>
+      <div class="split__copy">
+        <span class="eyebrow">Chief Physician & Director</span>
+        <h2>Dr. Arun Das H, MD</h2>
+        <p>Dr. Arun holds an MBBS from Amrita Institute of Medical Sciences, Kochi and an MD in Preventive Medicine from Kasturba Medical College, Manipal. His credentials include a Fellowship in Diabetology, certification as a Palliative Physician (IAPA), and a PG Diploma in Nutrition.</p>
+        <p>His philosophy guides everything we do: <em>“Embrace the power of prevention, for it fortifies the foundation of public health.”</em></p>
+        <a href="/about-dr-arun" class="btn btn--primary mt-24">More About Dr. Arun</a>
+      </div>
+    </div>
+  </section>
+
+  <CTASection />
+</Layout>
+
+<style>
+  .vm-card .card__media { margin: -28px -28px 22px; }
+  .vm-card .card__media img { height: 220px; }
+  em { color: var(--green-dark); font-style: italic; }
+</style>
